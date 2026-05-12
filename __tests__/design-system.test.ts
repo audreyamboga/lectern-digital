@@ -5,9 +5,9 @@ import { describe, it, expect } from 'vitest'
 describe('design system tokens', () => {
   it('tailwind config contains all CLAUDE.md color tokens', () => {
     const config = readFileSync(path.resolve(__dirname, '../tailwind.config.ts'), 'utf8')
-    expect(config).toContain("'primary': '#493ee5'")
-    expect(config).toContain("'secondary': '#731be5'")
-    expect(config).toContain("'tertiary': '#006384'")
+    expect(config).toContain("'primary':                    'rgb(73 62 229 / <alpha-value>)'")
+    expect(config).toContain("'secondary':                   'rgb(115 27 229 / <alpha-value>)'")
+    expect(config).toContain("'tertiary':                    'rgb(0 99 132 / <alpha-value>)'")
     expect(config).toContain("'background': '#f8f9fb'")
   })
 
