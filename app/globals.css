@@ -1,3 +1,78 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    font-family: var(--font-inter), sans-serif;
+    background-color: #f8f9fb;
+    color: #191c1e;
+  }
+  h1, h2, h3, h4, .font-headline {
+    font-family: var(--font-outfit), sans-serif;
+  }
+}
+
+@layer components {
+  .bento-card {
+    background-color: #ffffff;
+    border: 1px solid #e7e8ea;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bento-card:hover {
+    border-color: #635bff;
+    box-shadow: 0 4px 20px rgba(99, 91, 255, 0.08);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(225, 226, 228, 0.5);
+  }
+
+  .glass-header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(225, 226, 228, 0.5);
+  }
+
+  .btn-primary {
+    background-color: #493ee5;
+    color: #ffffff;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(73, 62, 229, 0.25);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-primary:hover  { transform: scale(1.02); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid #493ee5;
+    color: #493ee5;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .btn-secondary:hover { transform: scale(1.02); }
+
+  .soft-elevation {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .spark-bar {
+    width: 4px;
+    background-color: #635bff;
+    border-radius: 1px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
