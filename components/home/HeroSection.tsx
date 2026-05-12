@@ -23,16 +23,16 @@ export default function HeroSection() {
         </p>
       </div>
       <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto z-10 pt-4">
-        <button className="btn-primary px-8 py-3.5">Start Learning</button>
-        <button className="btn-secondary bg-surface-container-lowest px-8 py-3.5 hover:bg-surface-container-low">Browse Catalog</button>
+        <button type="button" className="btn-primary px-8 py-3.5">Start Learning</button>
+        <button type="button" className="btn-secondary bg-surface-container-lowest px-8 py-3.5 hover:bg-surface-container-low">Browse Catalog</button>
       </div>
       <div className="pt-8 flex items-center justify-center gap-3 text-on-surface-variant z-10">
         <div className="flex -space-x-2">
-          {avatarIds.map((id, i) => (
+          {avatarIds.map((id) => (
             <Image
-              key={i}
+              key={id}
               src={`https://lh3.googleusercontent.com/aida-public/${id}`}
-              alt="Student"
+              alt=""
               width={40}
               height={40}
               className="w-10 h-10 rounded-full border-2 border-background"

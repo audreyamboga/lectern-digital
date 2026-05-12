@@ -68,7 +68,7 @@ export default function BentoGrid() {
               <h4 className="font-headline text-lg font-bold">{cat.title}</h4>
               <p className="text-sm text-on-surface-variant mt-1">{cat.desc}</p>
             </div>
-            <button className="mt-auto text-primary font-bold text-sm">Explore path</button>
+            <button type="button" className="mt-auto text-primary font-bold text-sm">Explore path</button>
           </div>
         ))}
       </div>
