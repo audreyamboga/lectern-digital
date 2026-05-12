@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+// TODO: replace hardcoded active with usePathname() when converting to 'use client'
 const tabs = [
   { label: 'Home',     href: '/',  icon: 'home',   active: true  },
   { label: 'Explore',  href: '#',  icon: 'search',  active: false },
@@ -9,7 +10,7 @@ const tabs = [
 
 export default function HomeMobileNav() {
   return (
-    <nav className="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-t border-outline-variant md:hidden">
+    <nav className="fixed bottom-0 w-full z-50 glass border-t border-outline-variant md:hidden">
       <ul className="flex justify-around items-center h-20 pb-4">
         {tabs.map((tab) => (
           <li key={tab.label}>
