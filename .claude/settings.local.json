@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --no-git)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --no-git --yes)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --no-git --skip-install)",
+      "Bash(npx create-next-app@latest *)",
+      "Bash(npm install *)",
+      "Bash(Get-Content \"C:\\\\Users\\\\JCODE~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-J-CODE-Desktop-Lectern-Digital\\\\7601b956-225b-49eb-8f1c-f4027155efb6\\\\tasks\\\\bap2u7qje.output\" -Wait)",
+      "Bash(Select-String -Pattern \"added|error|npm warn|ERR!\")",
+      "Bash(timeout 30 npm run dev)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

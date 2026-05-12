@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lectern Digital Workshop - Admin Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#731be5",
+                        "on-primary-fixed-variant": "#321ed2",
+                        "on-secondary-fixed": "#270058",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#4c42e9",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#fefaff",
+                        "secondary-fixed-dim": "#d4bbff",
+                        "outline": "#777587",
+                        "inverse-on-surface": "#f0f1f3",
+                        "tertiary-container": "#007da6",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "tertiary-fixed-dim": "#75d1ff",
+                        "on-secondary-fixed-variant": "#5d00c2",
+                        "surface-variant": "#e1e2e4",
+                        "inverse-primary": "#c3c0ff",
+                        "on-tertiary-fixed-variant": "#004d67",
+                        "outline-variant": "#c7c4d8",
+                        "secondary-fixed": "#ebdcff",
+                        "on-surface-variant": "#464555",
+                        "primary": "#493ee5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e1e2e4",
+                        "surface-dim": "#d9dadc",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#c2e8ff",
+                        "on-secondary-container": "#fdf6ff",
+                        "background": "#f8f9fb",
+                        "on-tertiary-fixed": "#001e2b",
+                        "primary-container": "#635bff",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#006384",
+                        "surface": "#f8f9fb",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeef0",
+                        "surface-bright": "#f8f9fb",
+                        "on-tertiary-container": "#f9fcff",
+                        "secondary-container": "#8d42ff",
+                        "surface-container-high": "#e7e8ea",
+                        "on-background": "#191c1e",
+                        "on-surface": "#191c1e",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "primary-fixed": "#e2dfff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "bento-gap": "1rem",
+                        "container-margin": "2rem",
+                        "card-padding": "1.5rem",
+                        "section-gap": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Outfit"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f8f9fb; }
+        .soft-elevation { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+        .metric-card { background: #ffffff; border: 1px solid #e7e8ea; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .metric-card:active { transform: scale(0.98); }
+        .sparkline-container { height: 32px; display: flex; align-items: flex-end; gap: 2px; }
+        .spark-bar { width: 4px; background-color: #635bff; border-radius: 1px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased md:flex">
+<!-- NavigationDrawer (Web) -->
+<aside class="hidden md:flex flex-col p-6 gap-2 bg-surface-container-low h-full w-80 fixed inset-y-0 left-0 z-[60] border-r border-outline-variant">
+<div class="flex items-center gap-4 p-4 mb-8">
+<div class="h-12 w-12 rounded-lg overflow-hidden border-2 border-primary-container">
+<img alt="Instructor Portrait" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh3tLQXdSDq4QVdDSANZphuYYwXgDa00hUHStZwLdsJtJ6nylTe5PeMAwQDFF3v61p2wkwu7FIsdkYjWfFHw8DysqOEGXsAFWo3OGGMpP-F4eLbbLcxP2eKFISEJ5Ru5P5o8YgsTLVHrvNjdaDVxnOIy56Dics4WdCGoUewrVxCIviOYsstVrW0LDrw5d-Ro74NTMi5jiHYl0BCNcx3z0_m5XMITfCJ6_L0QG8e15JvHHrGGZDuBqpkojO9C_awQjEYr47BlFyP1M"/>
+</div>
+<div>
+<h2 class="font-headline-md text-on-background text-lg leading-tight">Alex Mercer</h2>
+<p class="font-label-sm text-on-surface-variant">Workshop Lead</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white soft-elevation transition-all" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="groups">groups</span>
+<span class="font-body-md">Attendees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-white transition-all" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-md">Workshop Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary text-white font-semibold soft-elevation" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="monitoring">monitoring</span>
+<span class="font-body-md">Analytics</span>
+</a>
+<div class="mt-auto pt-8">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-80 pb-24 md:pb-0 min-h-screen">
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden flex justify-between items-center h-16 px-4 w-full bg-white fixed top-0 z-50 border-b border-outline-variant">
+<button class="text-primary p-2">
+<span class="material-symbols-outlined text-2xl" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md text-lg font-bold text-primary tracking-tight">Lectern</h1>
+<div class="h-8 w-8 rounded-lg overflow-hidden border border-outline-variant">
+<img alt="User profile" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGFZXnqsTglJGBn5WcCJFo85-5LG-WZdlHl8EV7qtFKr4CfTVixlOvknSNnjYhVJazXsAWOL8g-DJXw_Wxjl1VaEp-8jXv8UxCicPW1lv9GIZPefQgk-3IBYteglDQ8Uuap3EL88ukhnsD1AscgMAGo7BQxpNT3jMMZEY1_pYD6tEDus2ixrqe5tDY-e4BvFUHpujJWA3J2sEAeHrwd4Pg-JhCGuCB4zuWezje0GPzq_ZrSSEoqIFXeo-0YKOdklsfP9i4D2bvAHo"/>
+</div>
+</header>
+<main class="pt-24 md:pt-12 px-4 md:px-10 max-w-7xl mx-auto space-y-8">
+<div class="flex justify-between items-start md:items-center">
+<div>
+<h2 class="font-headline-xl text-3xl md:text-headline-xl text-on-background">Lectern Digital Workshop</h2>
+<p class="font-body-lg text-on-surface-variant mt-1">Platform performance overview.</p>
+</div>
+<button class="hidden md:flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity font-label-sm soft-elevation">
+<span class="material-symbols-outlined text-lg" data-icon="ios_share">ios_share</span>
+                Export Report
+            </button>
+</div>
+<!-- Analytics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Revenue -->
+<div class="metric-card rounded-xl p-6 soft-elevation flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+</div>
+<div class="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                        14.2%
+                    </div>
+</div>
+<div class="mt-4 flex items-end justify-between">
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Total Revenue</p>
+<p class="font-headline-lg text-3xl text-on-background">$124,500</p>
+</div>
+<div class="sparkline-container">
+<div class="spark-bar" style="height: 40%;"></div>
+<div class="spark-bar" style="height: 60%;"></div>
+<div class="spark-bar" style="height: 45%;"></div>
+<div class="spark-bar" style="height: 80%;"></div>
+<div class="spark-bar" style="height: 100%;"></div>
+</div>
+</div>
+</div>
+<!-- Active Students -->
+<div class="metric-card rounded-xl p-6 soft-elevation flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="groups">groups</span>
+</div>
+<div class="flex items-center gap-1 text-primary bg-primary/5 px-2 py-1 rounded-full text-xs font-bold">
+                        Target: 4k
+                    </div>
+</div>
+<div class="mt-4 flex items-end justify-between">
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Active Workshop Attendees</p>
+<p class="font-headline-lg text-3xl text-on-background">3,492</p>
+</div>
+<div class="sparkline-container">
+<div class="spark-bar bg-secondary" style="height: 30%;"></div>
+<div class="spark-bar bg-secondary" style="height: 50%;"></div>
+<div class="spark-bar bg-secondary" style="height: 70%;"></div>
+<div class="spark-bar bg-secondary" style="height: 60%;"></div>
+<div class="spark-bar bg-secondary" style="height: 90%;"></div>
+</div>
+</div>
+</div>
+<!-- Avg Engagement -->
+<div class="metric-card rounded-xl p-6 soft-elevation flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="avg_time">avg_time</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant bg-surface-container-low px-2 py-1 rounded-full text-xs font-bold">
+                        Stable
+                    </div>
+</div>
+<div class="mt-4 flex items-end justify-between">
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Avg Session Time</p>
+<p class="font-headline-lg text-3xl text-on-background">42m 12s</p>
+</div>
+<div class="sparkline-container">
+<div class="spark-bar bg-tertiary" style="height: 50%;"></div>
+<div class="spark-bar bg-tertiary" style="height: 40%;"></div>
+<div class="spark-bar bg-tertiary" style="height: 60%;"></div>
+<div class="spark-bar bg-tertiary" style="height: 55%;"></div>
+<div class="spark-bar bg-tertiary" style="height: 50%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Placeholder for detailed charts -->
+<section class="bg-white p-6 rounded-xl border border-outline-variant soft-elevation">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-lg">Workshop Engagement Trends</h3>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-xs font-medium cursor-pointer">Last 7 Days</span>
+<span class="px-3 py-1 text-on-surface-variant hover:bg-surface-container-low rounded-full text-xs font-medium cursor-pointer transition-colors">Last 30 Days</span>
+</div>
+</div>
+<div class="h-64 w-full bg-surface-container-low/30 rounded-lg flex items-end justify-between px-10 pb-4">
+<!-- Visual placeholder for a bar chart -->
+<div class="w-12 bg-primary/20 rounded-t-lg h-[40%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-12 bg-primary/20 rounded-t-lg h-[60%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-12 bg-primary rounded-t-lg h-[85%] hover:bg-primary/90 transition-colors"></div>
+<div class="w-12 bg-primary/20 rounded-t-lg h-[50%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-12 bg-primary/20 rounded-t-lg h-[70%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-12 bg-primary/20 rounded-t-lg h-[90%] hover:bg-primary/40 transition-colors"></div>
+<div class="w-12 bg-primary/20 rounded-t-lg h-[65%] hover:bg-primary/40 transition-colors"></div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden flex justify-around items-center h-20 pb-4 w-full bg-white/90 fixed bottom-0 z-50 backdrop-blur-md border-t border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-[10px]">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="groups">groups</span>
+<span class="font-label-sm text-[10px]">Attendees</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold w-16" href="#">
+<div class="bg-primary/10 p-2 rounded-xl mb-1">
+<span class="material-symbols-outlined text-2xl" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+</div>
+<span class="font-label-sm text-[10px]">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-[10px]">Assets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="person">person</span>
+<span class="font-label-sm text-[10px]">Profile</span>
+</a>
+</nav>
+</body></html>

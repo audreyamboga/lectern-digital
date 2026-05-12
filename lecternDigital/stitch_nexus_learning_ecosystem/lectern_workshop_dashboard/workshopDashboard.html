@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina AI - Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#493ee5",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#635bff",
+                        "on-primary-container": "#fefaff",
+                        "secondary": "#731be5",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#8d42ff",
+                        "on-secondary-container": "#fdf6ff",
+                        "tertiary": "#006384",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#007da6",
+                        "on-tertiary-container": "#f9fcff",
+                        "surface": "#f8f9fb",
+                        "on-surface": "#191c1e",
+                        "surface-variant": "#e1e2e4",
+                        "on-surface-variant": "#464555",
+                        "outline": "#777587",
+                        "outline-variant": "#c7c4d8",
+                        "background": "#f8f9fb",
+                        "on-background": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container": "#edeef0",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container-highest": "#e1e2e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "bento-gap": "1rem",
+                        "container-margin": "2rem",
+                        "card-padding": "1.5rem",
+                        "section-gap": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Outfit", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Outfit', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen bg-[#f3f4f9] text-on-background">
+<!-- Desktop Sidebar (Coursue Style) -->
+<aside class="hidden lg:flex flex-col w-64 fixed inset-y-0 left-0 bg-white border-r border-surface-container-highest z-50">
+<div class="p-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined fill-1">auto_awesome</span>
+</div>
+<span class="font-headline text-2xl font-bold text-on-background">Lumina</span>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<p class="px-4 text-[10px] font-bold uppercase tracking-wider text-outline mb-2">Overview</p>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-xl font-semibold" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline hover:bg-surface-container-low rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">mail</span>
+                Inbox
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline hover:bg-surface-container-low rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">book</span>
+                Lesson
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline hover:bg-surface-container-low rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+                Task
+            </a>
+<p class="px-4 text-[10px] font-bold uppercase tracking-wider text-outline mb-2 mt-8">Settings</p>
+<a class="flex items-center gap-3 px-4 py-3 text-outline hover:bg-surface-container-low rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Setting
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-error hover:bg-error/5 rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</nav>
+<!-- Profile at bottom -->
+<div class="p-6 border-t border-surface-container-highest">
+<div class="flex items-center gap-3">
+<img alt="Alex Mercer" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHRSQKqUHAFq-XlXoULUzIAP6uMuxZ3y2mFCRI2R3euC4gXMQqX71jdFS3CV7Gh-4KgHPWDFTv6HRSYBOsy1D5ItENejK5cTO4npyOM3SYvLUmIhzZwV5NYiGNaXBqZKhOHzr2f2x8yllbbOpwRIaBDFREPuBt39HVVcZT-1m_IW1E-miJoLgUc6OXm4UitN3IDQ3t-TnBXtsPk4f6fWoSoWPisiCEzpcL_sTUPBw_CVWmaHN-7RkOUFuxdoQVl5tLYHA_lEKnedc"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Mercer</p>
+<p class="text-[10px] text-outline">Advanced Student</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Mobile Top Bar -->
+<header class="lg:hidden sticky top-0 bg-white border-b border-surface-container-highest px-6 h-16 flex items-center justify-between z-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<span class="font-headline font-bold text-xl">Lumina AI</span>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTYZmGyAEJJalRoH5uOqUh8VWr6v5rTUJf0prKftdak0HbzTah5kUkSsZuY7j5DTbUTH5eHvB-z6zkkOCUxTY-j_Uuhb8zm8Lw28jKaNRWrDJkgrsZ-it5cZF4VJArpK7Tv59ckq2jswn6AnDdfguYgMCBPjoaJQFiUPwuLgZxuWkq2g8eOq-422cynMZQ4dJioh_InuAUXOmOGQWB9dkqOl1V1oFaKFCLt3ys82w2uXiWLl42jV3gmedlvqywRuGxYH5tArnBKGs"/>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="lg:ml-64 p-6 lg:p-10 max-w-[1600px]">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Primary Dashboard Content -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Hero Section (Coursue Inspired) -->
+<section class="relative bg-primary-container rounded-[2rem] p-8 lg:p-12 overflow-hidden text-white">
+<div class="relative z-10 max-w-lg">
+<p class="text-sm font-semibold opacity-80 mb-2 uppercase tracking-widest">Online Course</p>
+<h1 class="font-headline text-4xl lg:text-5xl font-extrabold leading-tight mb-6">
+                            Good morning, Alex. <br/>
+<span class="opacity-80 font-normal">Sharpen Your Skills with Professional Courses</span>
+</h1>
+<button class="bg-white text-on-background px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:scale-105 transition-transform">
+                            Join Now
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Abstract Background Shapes -->
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[300px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</section>
+<!-- Metric Cards (Horizontal Row) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white p-6 rounded-2xl flex items-center gap-4 border border-surface-container-highest">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">data_object</span>
+</div>
+<div>
+<p class="text-[10px] text-outline font-bold uppercase">2/8 Lessons</p>
+<p class="font-bold">UI/UX Design</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl flex items-center gap-4 border border-surface-container-highest">
+<div class="w-12 h-12 bg-tertiary/10 text-tertiary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">branding_watermark</span>
+</div>
+<div>
+<p class="text-[10px] text-outline font-bold uppercase">3/8 Lessons</p>
+<p class="font-bold">Branding</p>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl flex items-center gap-4 border border-surface-container-highest">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div>
+<p class="text-[10px] text-outline font-bold uppercase">6/12 Lessons</p>
+<p class="font-bold">Front End</p>
+</div>
+</div>
+</section>
+<!-- Continue Watching (Grid) -->
+<section>
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline text-2xl font-bold">Continue Watching</h2>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-white border border-surface-container-highest flex items-center justify-center text-outline hover:text-on-surface">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-container">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Course Card 1 -->
+<div class="bg-white rounded-3xl overflow-hidden border border-surface-container-highest group">
+<div class="h-48 bg-surface-container relative">
+<img alt="Advanced Algorithms" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFf-dH0DiWl2-JllK7y5dV34nwoUFCGU0wSZL781S54MNxabMKsifsrjNbvt8RbI74cG-dPBXOXYryvz7LESzns9HXSwJ7B2Ta5w7GEgT4L-5U_O1LgjN5JyMQHN8jUCm2xoDaHEk4PB-mWdUrYWOUgpTHu7DTxQYMuxfM3pqSRYp0bm7YTtvq2GU99K5RXjZwxfkHirZaRHFV_OvMBxmhPtKOlcZEyYl8Hy0o9X5ZxWOGbQ8qrZy5WjYhnuRhTRUmDprXgKg3opI"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-full p-2">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-[10px] font-bold text-primary uppercase bg-primary/10 px-2 py-1 rounded-md">Computer Science</span>
+<span class="text-[10px] font-bold text-outline uppercase">75% Complete</span>
+</div>
+<h3 class="font-bold text-lg mb-4">Advanced Algorithms: Module 4</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant"></div>
+<span class="text-xs text-outline">Leonardo Samsul</span>
+</div>
+<button class="text-primary font-bold text-sm">Resume</button>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="bg-white rounded-3xl overflow-hidden border border-surface-container-highest group">
+<div class="h-48 bg-surface-container relative">
+<img alt="Cognitive Psych" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGOERGl8SVccDEEUbZcHsSx3JVpJ1gj_WCaeW7xryr26flBE7bwrljbuJ3maQNgkYiW0kKNTMYuMr1HjZV1zo91GJYjBfw2F_NUa8EtevRNkN2Xx8rkmuz65VygPPR-LtXcWq7J3JybwFX3eaLo3jVuwNgxtllYFxh74rsghYCfmM6GOImMLckvLTF8koiZ0aH4QOPqIf7WYFe0Hw5tsyRDJu8WaarJzHMLhwZHV8seEsBOrTQ2KqZq5j_2lZPxleemz5irTknqmw"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-full p-2 text-primary">
+<span class="material-symbols-outlined text-sm fill-1">favorite</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="text-[10px] font-bold text-secondary uppercase bg-secondary/10 px-2 py-1 rounded-md">Psychology</span>
+<span class="text-[10px] font-bold text-outline uppercase">30% Complete</span>
+</div>
+<h3 class="font-bold text-lg mb-4">Cognitive Psychology: Foundations</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant"></div>
+<span class="text-xs text-outline">Bayu Salto</span>
+</div>
+<button class="text-primary font-bold text-sm">Resume</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar Widgets -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Statistic / User Health (Coursue Style) -->
+<section class="bg-white rounded-[2rem] p-8 border border-surface-container-highest">
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-headline font-bold">Statistic</h2>
+<span class="material-symbols-outlined text-outline">more_horiz</span>
+</div>
+<div class="flex flex-col items-center mb-10">
+<div class="relative w-32 h-32 mb-4">
+<!-- Circular Progress -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-container stroke-current" cx="50" cy="50" fill="transparent" r="42" stroke-width="8"></circle>
+<circle class="text-primary stroke-current" cx="50" cy="50" fill="transparent" r="42" stroke-dasharray="263.89" stroke-dashoffset="184.7" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<img alt="User Avatar" class="w-20 h-20 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTYZmGyAEJJalRoH5uOqUh8VWr6v5rTUJf0prKftdak0HbzTah5kUkSsZuY7j5DTbUTH5eHvB-z6zkkOCUxTY-j_Uuhb8zm8Lw28jKaNRWrDJkgrsZ-it5cZF4VJArpK7Tv59ckq2jswn6AnDdfguYgMCBPjoaJQFiUPwuLgZxuWkq2g8eOq-422cynMZQ4dJioh_InuAUXOmOGQWB9dkqOl1V1oFaKFCLt3ys82w2uXiWLl42jV3gmedlvqywRuGxYH5tArnBKGs"/>
+<div class="absolute -top-1 right-2 bg-primary text-white text-[10px] px-2 py-0.5 rounded-full font-bold">32%</div>
+</div>
+</div>
+<h3 class="font-headline text-lg font-bold">Good Morning Alex 👋</h3>
+<p class="text-xs text-outline text-center mt-2">Continue your learning to achieve your targets for this week!</p>
+</div>
+<!-- Weekly Bar Chart (Visual Placeholder) -->
+<div class="flex items-end justify-between gap-2 h-24">
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-surface-container rounded-t-lg h-[40%]"></div>
+<span class="text-[8px] text-outline font-bold">1-10 Aug</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg h-[60%]"></div>
+<span class="text-[8px] text-outline font-bold">11-20 Aug</span>
+</div>
+<div class="w-full flex flex-col items-center gap-2">
+<div class="w-full bg-primary rounded-t-lg h-[90%]"></div>
+<span class="text-[8px] text-outline font-bold">21-30 Aug</span>
+</div>
+</div>
+</section>
+<!-- AI Coach (Integrated Bento Card) -->
+<section class="bg-primary/5 rounded-[2rem] p-8 border border-primary/10 relative overflow-hidden group">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-on-background">Lumina Coach</h3>
+<p class="text-[10px] text-primary font-bold uppercase">Online Now</p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-2xl rounded-tl-none text-sm text-on-surface-variant leading-relaxed shadow-sm mb-6 border border-surface-container-highest">
+                        "Hi Alex! I noticed you struggled slightly with Graph Theory. Want to review concepts before the next module?"
+                    </div>
+<div class="relative">
+<input class="w-full bg-white border-none rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary shadow-sm placeholder:text-outline" placeholder="Ask Lumina anything..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-primary">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+<!-- Subtle background decoration -->
+<div class="absolute -bottom-4 -right-4 text-primary/5 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[120px]">psychology</span>
+</div>
+</section>
+<!-- Recent Activity (Metric/Timeline) -->
+<section class="bg-white rounded-[2rem] p-8 border border-surface-container-highest">
+<h2 class="font-headline font-bold mb-6">Recent Activity</h2>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary shrink-0 ring-4 ring-primary/10"></div>
+<div>
+<p class="text-xs font-bold">Assignment Submitted</p>
+<p class="text-xs text-outline mt-1">Graph Theory Problem Set 3</p>
+<p class="text-[10px] text-outline mt-1">10:30 AM</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1 w-2 h-2 rounded-full bg-surface-container shrink-0"></div>
+<div>
+<p class="text-xs font-bold">Chapter Completed</p>
+<p class="text-xs text-outline mt-1">Neural Networks: Foundations</p>
+<p class="text-[10px] text-outline mt-1">Yesterday</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-surface-container text-on-surface font-bold text-xs rounded-xl hover:bg-surface-container-highest transition-colors">
+                        See All Activity
+                    </button>
+</section>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-surface-container-highest px-6 py-2 flex justify-between items-center z-50">
+<a class="flex flex-col items-center p-2 text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Dash</span>
+</a>
+<a class="flex flex-col items-center p-2 text-outline" href="#">
+<span class="material-symbols-outlined">book</span>
+<span class="text-[10px] font-bold">Lessons</span>
+</a>
+<a class="flex flex-col items-center p-2 text-outline" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-[10px] font-bold">Coach</span>
+</a>
+<a class="flex flex-col items-center p-2 text-outline" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+</body></html>

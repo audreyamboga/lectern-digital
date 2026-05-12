@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lectern Digital Workshop - Premium Learning</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Outfit:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#493ee5",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#635bff",
+                        "on-primary-container": "#fefaff",
+                        "secondary": "#731be5",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#8d42ff",
+                        "on-secondary-container": "#fdf6ff",
+                        "tertiary": "#006384",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#007da6",
+                        "on-tertiary-container": "#f9fcff",
+                        "background": "#f8f9fb",
+                        "on-background": "#191c1e",
+                        "surface": "#f8f9fb",
+                        "on-surface": "#191c1e",
+                        "surface-variant": "#e1e2e4",
+                        "on-surface-variant": "#464555",
+                        "outline": "#777587",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container": "#edeef0",
+                        "surface-container-high": "#e7e8ea",
+                        "surface-container-highest": "#e1e2e4",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "bento-gap": "1rem",
+                        "container-margin": "2rem",
+                        "card-padding": "1.5rem",
+                        "section-gap": "4rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Outfit", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fb;
+        }
+        h1, h2, h3, h4, .font-headline {
+            font-family: 'Outfit', sans-serif;
+        }
+        .bento-card {
+            background-color: #ffffff;
+            border: 1px solid #e1e2e4;
+            border-radius: 1rem;
+            transition: all 0.2s ease;
+        }
+        .bento-card:hover {
+            border-color: #635bff;
+            box-shadow: 0 4px 20px rgba(99, 91, 255, 0.08);
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(225, 226, 228, 0.5);
+        }
+    </style>
+</head>
+<body class="text-on-background antialiased min-h-screen pb-24 md:pb-0 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 glass-header flex justify-between items-center h-16 px-6 md:px-10">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-xl">menu_book</span>
+</div>
+<div class="font-headline text-xl font-bold tracking-tight text-on-background">Lectern</div>
+</div>
+<div class="hidden md:flex items-center gap-8 text-body-md font-medium text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Courses</a>
+<a class="hover:text-primary transition-colors" href="#">Workshops</a>
+<a class="hover:text-primary transition-colors" href="#">Mentors</a>
+<a class="hover:text-primary transition-colors" href="#">About</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block px-4 py-2 text-body-md font-semibold text-primary">Login</button>
+<button class="hover:opacity-80 transition-opacity w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCumHStIMS3UTiDI0rtMzIy-Vlv2XbdNEaYPfIbPeehWPrN1ApvVOeZfT-4JRbCktIKU0gqsiBFfudJHOWqrxkGxxtMgIaKWmqNBeDIgxLS1yG5pEYozLR1K0pjo344SD9efALVCYH0iUnseuCXdv8Abk4jpMS4PyqJb6NknTmFGiSYQvVNX42hINNi5aOrg8NkJDlVqTH219b5VsX2VWpr3_nzh7Fs3XRzhnMZTSbYKsX0gCIwh3LL3zsaaGK0jTLyfZQvIEN7TzA"/>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-7xl mx-auto px-6 md:px-10 space-y-section-gap pt-12">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center space-y-6 relative py-12">
+<div class="z-10 space-y-4">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary-container/10 text-primary font-label-sm text-sm border border-primary-container/20">
+                ✨ Workshop Studio 2.0 Now Live
+            </span>
+<h1 class="font-headline text-headline-xl md:text-6xl text-on-background max-w-3xl mx-auto">
+                Elevate Your Digital Craft with <span class="text-primary">Lectern</span>
+</h1>
+<p class="font-body text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Practical, project-based learning for the next generation of designers and engineers. Join a community of over 50,000 professionals.
+            </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto z-10 pt-4">
+<button class="bg-primary text-on-primary font-semibold px-8 py-3.5 rounded-xl hover:opacity-90 transition-all active:scale-[0.98] shadow-lg shadow-primary/20">
+                Start Learning
+            </button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-semibold px-8 py-3.5 rounded-xl hover:bg-surface-container-low transition-all active:scale-[0.98]">
+                Browse Catalog
+            </button>
+</div>
+<!-- Social Proof -->
+<div class="pt-8 flex items-center justify-center gap-3 text-on-surface-variant z-10">
+<div class="flex -space-x-2">
+<img alt="Student" class="w-10 h-10 rounded-full border-2 border-background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS_S6btPdlDUWm1WuLCmhwVwOnxPwq-CuxcU52GXkcSg74zEYBUVXibVzg2ytJUoIaTuAigzYfTXXW1MFIXQ-EXTI3uMxBq58lnuhKkmq_zBBu5aFHAWUSupERqh-96JzYWL4FCuFH6cwuTtNnoKiccCEc8a2oNLRuMyxrd3pm0hanVngELaIGJXXbC2vPScF36rWyIqLhPsQy-ty4cW4wzsjUmgmeRFGpTVq-Ieg-E53QnyE5RWA5c3c5O6SJEQ1hiP4S4v2YXqk"/>
+<img alt="Student" class="w-10 h-10 rounded-full border-2 border-background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcrXYQO1ZBtRrWkwwYD2d5FMqILh8-1WOHVUAUQA5k5Tr81K8DfR7Rj1N1meI7RW9EXs-evMOcDy244zUcu08rdICc-5DgbuPPgNjgDfByVm3G0e5Xr7jcY_mS_098RC1I3Bapfa9IQvSX4bvlfmTidKKSMmQTqvdUj-xLwWVhWa26oGWMXloxFvuZskzL_1Aku9tL3Gi_NpBcky5NsRESIYcRAPd63ycz1RbY77ISxxMLFRoYvJ7lWPHZyUq_h6xCXlCh4CJklVs"/>
+<img alt="Student" class="w-10 h-10 rounded-full border-2 border-background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjsLp0oSYSBCqFQFCT0zq0lsh-exUjTS47czzVhOaYswZepuwK_BvwoRI8BSNEWR_Ww3jbpIv46q8nKGkRZydLD7Hpg121FC5cnJNyz6SAhr8Vozi_MEeAuzpAEDNXurF-Qp0VtuRfM52GIZnZoKGZZIYZlA-S2Zhd6Z0FxLfl0EK1h__ahQoqVfd6w5ARB4VXJyu_LEhyibCSvXOo8m7Dyhyup_8sTkktsHsW3GM1xXTdzX8vaNQaEA8ZwN8oCAz6WqczyKlfAFo"/>
+</div>
+<p class="font-medium text-sm">Trusted by <span class="text-on-surface font-bold">50k+ professionals</span></p>
+</div>
+</section>
+<!-- Featured Courses Bento Grid -->
+<section class="space-y-8">
+<div class="flex flex-col md:flex-row justify-between items-end gap-4">
+<div class="max-w-xl">
+<h2 class="font-headline text-headline-lg text-on-background">Explore Workshops</h2>
+<p class="font-body text-body-md text-on-surface-variant mt-2">Specialized tracks designed to bridge the gap between theory and industry application.</p>
+</div>
+<a class="text-primary font-semibold flex items-center gap-1 group" href="#">
+                View all categories
+                <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap">
+<!-- Featured Large (Ref: IMAGE_7 style center card) -->
+<div class="bento-card md:col-span-8 p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl">rocket_launch</span>
+</div>
+<div class="relative z-10 h-full flex flex-col justify-between">
+<div>
+<span class="bg-secondary-container/10 text-secondary px-3 py-1 rounded-full font-label-sm text-xs mb-6 inline-block">MOST POPULAR</span>
+<h3 class="font-headline text-headline-lg text-on-background mb-4">Applied Product Design</h3>
+<p class="font-body text-body-md text-on-surface-variant max-w-md">Master the end-to-end design process from discovery to high-fidelity handoff in modern production environments.</p>
+</div>
+<div class="mt-12 flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+<span class="text-sm font-medium">4.2k Enrolled</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="text-sm font-medium">12 Weeks</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Stats/Info (Ref: IMAGE_5 style circles/stats) -->
+<div class="bento-card md:col-span-4 p-8 bg-surface-container-low flex flex-col justify-center items-center text-center">
+<div class="w-24 h-24 rounded-full border-4 border-primary/20 flex items-center justify-center mb-6 relative">
+<span class="font-headline text-headline-lg text-primary">98%</span>
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-primary" cx="48" cy="48" fill="transparent" r="44" stroke="currentColor" stroke-dasharray="276" stroke-dashoffset="20" stroke-width="4"></circle>
+</svg>
+</div>
+<h4 class="font-headline text-xl text-on-surface mb-2">Success Rate</h4>
+<p class="font-body text-body-md text-on-surface-variant">Completion rate among our active workshop participants.</p>
+</div>
+<!-- Categories (Ref: IMAGE_7 small cards) -->
+<div class="bento-card md:col-span-4 p-6 flex flex-col items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/10 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<div>
+<h4 class="font-headline text-lg font-bold">Systems Engineering</h4>
+<p class="text-sm text-on-surface-variant mt-1">High-performance Rust &amp; Go architectures.</p>
+</div>
+<button class="mt-auto text-primary font-bold text-sm">Explore path</button>
+</div>
+<div class="bento-card md:col-span-4 p-6 flex flex-col items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<h4 class="font-headline text-lg font-bold">Applied AI</h4>
+<p class="text-sm text-on-surface-variant mt-1">Building production-ready LLM agents.</p>
+</div>
+<button class="mt-auto text-primary font-bold text-sm">Explore path</button>
+</div>
+<div class="bento-card md:col-span-4 p-6 flex flex-col items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/10 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<h4 class="font-headline text-lg font-bold">Frontend Mastery</h4>
+<p class="text-sm text-on-surface-variant mt-1">Advanced React &amp; Design Systems.</p>
+</div>
+<button class="mt-auto text-primary font-bold text-sm">Explore path</button>
+</div>
+</div>
+</section>
+<!-- Platform Preview Section (Ref: IMAGE_7 dashboard vibe) -->
+<section class="bg-surface-container-high rounded-3xl p-8 md:p-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<h2 class="font-headline text-headline-lg leading-tight">Master skills in a <br/> professional environment.</h2>
+<p class="text-body-md text-on-surface-variant">Our platform mimics real-world development and design workflows. Use integrated AI coaching, collaborative whiteboards, and production-grade sandboxes.</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="font-medium">Industry-standard project reviews</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="font-medium">Direct mentorship from senior leads</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="font-medium">Lifetime access to workshop assets</span>
+</li>
+</ul>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/10 blur-2xl rounded-3xl group-hover:bg-primary/20 transition-all"></div>
+<img alt="Dashboard Preview" class="relative rounded-2xl shadow-2xl border border-outline-variant w-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfet204UIB2WNNh-e6jRC5ik8mxsts2UJ9ZnkA5eSNw42VFj6MvbgmMn2bIlq3JZYPxLgHrjMDsVJ-0gVTVx8pLvxy_F2Kc7IpWvqRR4XeCvc3I-gwa9YF3g6XQomfMEdzKRTwfBkVgnzdA9QEV008V7YQv-alRV3WaS_iVidAjT6tNB0o_YdXsEWtY5c80TMT5Q2V_NsAj57GXYc2ocGZjGOakUYZrSRbSRLDQR3GFn2Whho_IQtZ8XXRX7oeluOdafpOKDxXsMs"/>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-20 text-center space-y-8">
+<h2 class="font-headline text-headline-lg md:text-5xl">Ready to level up?</h2>
+<p class="text-body-lg text-on-surface-variant max-w-xl mx-auto">Join the next cohort starting in 14 days. Limited seats available for personalized mentorship tracks.</p>
+<button class="bg-on-background text-background font-bold px-10 py-4 rounded-2xl hover:bg-on-background/90 transition-all shadow-xl">
+            Secure Your Spot
+        </button>
+</section>
+</main>
+<!-- Bottom Navigation for Mobile -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-t border-outline-variant md:hidden">
+<ul class="flex justify-around items-center h-20 pb-4">
+<li>
+<a class="flex flex-col items-center justify-center text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold uppercase mt-1">Home</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-bold uppercase mt-1">Explore</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[10px] font-bold uppercase mt-1">My Class</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase mt-1">Profile</span>
+</a>
+</li>
+</ul>
+</nav>
+<footer class="hidden md:block py-16 border-t border-outline-variant bg-surface-container-low mt-20">
+<div class="max-w-7xl mx-auto px-10 flex justify-between items-start">
+<div class="space-y-4">
+<div class="font-headline text-xl font-bold tracking-tight">Lectern</div>
+<p class="text-sm text-on-surface-variant max-w-xs">Premium workshop studio for the next generation of digital professionals.</p>
+</div>
+<div class="flex gap-16">
+<div class="space-y-4">
+<h5 class="font-bold text-sm uppercase text-on-surface-variant">Platform</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-primary" href="#">Courses</a></li>
+<li><a class="hover:text-primary" href="#">Workshops</a></li>
+<li><a class="hover:text-primary" href="#">Enterprise</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-bold text-sm uppercase text-on-surface-variant">Company</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-primary" href="#">About</a></li>
+<li><a class="hover:text-primary" href="#">Careers</a></li>
+<li><a class="hover:text-primary" href="#">Privacy</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-10 pt-12 mt-12 border-t border-outline-variant/30 text-xs text-on-surface-variant text-center">
+        © 2024 Lectern Digital Workshop. All rights reserved.
+    </div>
+</footer>
+</body></html>
