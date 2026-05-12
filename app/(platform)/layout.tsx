@@ -12,7 +12,7 @@ export default function PlatformLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen bg-background text-on-background antialiased">
       {role === 'admin' ? <AdminSidebar /> : <StudentSidebar />}
-      <main className={`flex-1 ${mainMargin} p-6 lg:p-10 max-w-[1600px] pb-24 lg:pb-10`}>
+      <main className={`flex-1 ${mainMargin} p-6 lg:p-10 max-w-[1440px] pb-24 lg:pb-10`}>
         {children}
       </main>
       <MobileBottomNav role={role} />

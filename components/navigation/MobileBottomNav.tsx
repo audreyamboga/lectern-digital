@@ -38,7 +38,7 @@ export default function MobileBottomNav({ role }: { role: UserRole }) {
             >
               {tab.icon}
             </span>
-            <span className="text-[10px] font-bold">{tab.label}</span>
+            <span className="text-[10px] font-medium">{tab.label}</span>
           </Link>
         )
       })}

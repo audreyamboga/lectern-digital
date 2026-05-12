@@ -14,7 +14,7 @@ export default function AdminSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="hidden md:flex flex-col p-6 gap-2 bg-surface-container-low h-full w-80 fixed inset-y-0 left-0 z-[60] border-r border-outline-variant">
+    <aside className="hidden lg:flex flex-col p-6 gap-2 bg-surface-container-low h-full w-80 fixed inset-y-0 left-0 z-[60] border-r border-outline-variant">
       <div className="flex items-center gap-4 p-4 mb-8">
         <div className="h-12 w-12 rounded-lg overflow-hidden border-2 border-primary-container">
           <Image
