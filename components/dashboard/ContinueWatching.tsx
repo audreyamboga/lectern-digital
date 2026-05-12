@@ -38,8 +38,8 @@ export default function ContinueWatching() {
               <Image src={course.thumbnail} alt={course.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-full p-2">
                 <span
-                  className="material-symbols-outlined text-sm"
-                  style={course.favorited ? { fontVariationSettings: "'FILL' 1", color: '#493ee5' } : undefined}
+                  className={`material-symbols-outlined text-sm ${course.favorited ? 'text-primary' : ''}`}
+                  style={course.favorited ? { fontVariationSettings: "'FILL' 1" } : undefined}
                 >favorite</span>
               </div>
             </div>
