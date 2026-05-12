@@ -78,6 +78,7 @@ const config: Config = {
         'section-gap': '4rem',
         'container-margin': '2rem',
       },
+      // intentionally overrides Tailwind defaults to match CLAUDE.md shape language
       borderRadius: {
         DEFAULT: '0.25rem',
         lg: '0.75rem',
