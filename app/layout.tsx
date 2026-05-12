@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import { Outfit, Inter } from 'next/font/google'
 import './globals.css'
 
@@ -21,16 +22,14 @@ export const metadata: Metadata = {
   description: 'Premium workshop studio for the next generation of digital professionals.',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="light">
-      <head>
+      <body className={`${outfit.variable} ${inter.variable} antialiased`}>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
           rel="stylesheet"
         />
-      </head>
-      <body className={`${outfit.variable} ${inter.variable} antialiased`}>
         {children}
       </body>
     </html>
