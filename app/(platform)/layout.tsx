@@ -6,7 +6,7 @@ import type { UserRole } from '@/lib/types'
 
 export default function PlatformLayout({ children }: { children: ReactNode }) {
   // Hardcoded until Supabase auth is added — replace with: await supabase.auth.getUser()
-  const role: UserRole = 'student'
+  const role = 'student' as UserRole
   const mainMargin = role === 'admin' ? 'lg:ml-80' : 'lg:ml-64'
 
   return (
