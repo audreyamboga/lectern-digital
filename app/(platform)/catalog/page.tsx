@@ -24,9 +24,9 @@ export default function CatalogPage() {
       <section>
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-headline text-headline-lg text-on-surface">Continue Learning</h2>
-          <a href="#" className="text-primary font-label-sm flex items-center gap-1 hover:underline">
+          <Link href="#" className="text-primary font-label-sm flex items-center gap-1 hover:underline">
             View All <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-          </a>
+          </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
           <CourseCard
@@ -39,7 +39,7 @@ export default function CatalogPage() {
             instructorImage="https://lh3.googleusercontent.com/aida-public/AB6AXuDI5Z_9SjXc1YHOibXXvkcu3uDdBtvFCPxZ3WTTTIPkDoc0Ehh_DGTM2VtvnEzLde_3aKYs-lU2UoUooxE9PA3U5Xy3RwmWEwswYM5zY1nhFim6G59zVVCDKIah7DBsWW31GvFxTAE8FUe2Q07p1f76kIM5TijwqwUklBvAtCpN2hfWCp-5t7ggZ3EH07jE8SBUxod5xuiBpJ_jVhCcfR4nHCwsgVxS8Ht3zpwJxSaPhjfFgSuXT_M5Ka94SEFbxbJUbCmR2kyN8iQ"
             instructorName="Dr. Sarah Lin"
             progress={65}
-            module="Module 4 of 6"
+            moduleLabel="Module 4 of 6"
           />
           <CourseCard
             status="new"
