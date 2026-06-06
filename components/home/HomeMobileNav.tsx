@@ -2,10 +2,10 @@ import Link from 'next/link'
 
 // TODO: replace hardcoded active with usePathname() when converting to 'use client'
 const tabs = [
-  { label: 'Home',     href: '/',  icon: 'home',   active: true  },
-  { label: 'Explore',  href: '#',  icon: 'search',  active: false },
-  { label: 'My Class', href: '#',  icon: 'school',  active: false },
-  { label: 'Profile',  href: '#',  icon: 'person',  active: false },
+  { label: 'Home',     href: '/',          icon: 'home',   active: true  },
+  { label: 'Explore',  href: '/catalog',   icon: 'search', active: false },
+  { label: 'My Class', href: '/dashboard', icon: 'school', active: false },
+  { label: 'Profile',  href: '#',          icon: 'person', active: false },
 ]
 
 export default function HomeMobileNav() {

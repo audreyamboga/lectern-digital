@@ -6,12 +6,7 @@ import CourseCard from '@/components/catalog/CourseCard'
 export default function CatalogPage() {
   return (
     <div className="max-w-7xl mx-auto">
-      <section className="mb-section-gap pt-6">
-        <nav className="flex items-center gap-2 text-on-surface-variant font-label-sm mb-4">
-          <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-          <span className="text-on-surface">Course Catalog</span>
-        </nav>
+      <section className="mb-section-gap pt-2">
         <h1 className="font-headline text-headline-xl text-on-surface mb-2">Explore Skills</h1>
         <p className="text-on-surface-variant max-w-lg mb-8">
           Master new tools and technologies with guided workshops from industry professionals.

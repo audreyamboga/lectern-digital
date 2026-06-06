@@ -27,7 +27,7 @@ export default function StudentSidebar() {
           const isActive = pathname === item.href
           return (
             <Link
-              key={item.href}
+              key={item.label}
               href={item.href}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors font-semibold ${
                 isActive

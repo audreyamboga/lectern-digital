@@ -29,7 +29,7 @@ export default function PlatformPreview() {
         <div className="relative group">
           <div className="absolute -inset-4 bg-primary/10 blur-2xl rounded-3xl group-hover:bg-primary/20 transition-all" />
           <Image
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfet204UIB2WNNh-e6jRC5ik8mxsts2UJ9ZnkA5eSNw42VFj6MvbgmMn2bIlq3JZYPxLgHrjMDsVJ-0gVTVx8pLvxy_F2Kc7IpWvqRR4XeCvc3I-gwa9YF3g6XQomfMEdzKRTwfBkVgnzdA9QEV008V7YQv-alRV3WaS_iVidAjT6tNB0o_YdXsEWtY5c80TMT5Q2V_NsAj57GXYc2ocGZjGOakUYZrSRbSRLDQR3GFh2Whho_IQtZ8XXRX7oeluOdafpOKDxXsMs"
+            src="/dashboard-preview.png"
             alt="Dashboard Preview"
             width={600}
             height={400}

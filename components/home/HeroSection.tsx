@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 const avatarIds = [
   'AB6AXuCS_S6btPdlDUWm1WuLCmhwVwOnxPwq-CuxcU52GXkcSg74zEYBUVXibVzg2ytJUoIaTuAigzYfTXXW1MFIXQ-EXTI3uMxBq58lnuhKkmq_zBBu5aFHAWUSupERqh-96JzYWL4FCuFH6cwuTtNnoKiccCEc8a2oNLRuMyxrd3pm0hanVngELaIGJXXbC2vPScF36rWyIqLhPsQy-ty4cW4wzsjUmgmeRFGpTVq-Ieg-E53QnyE5RWA5c3c5O6SJEQ1hiP4S4v2YXqk',
@@ -23,8 +24,8 @@ export default function HeroSection() {
         </p>
       </div>
       <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto z-10 pt-4">
-        <button type="button" className="btn-primary px-8 py-3.5">Start Learning</button>
-        <button type="button" className="btn-secondary bg-surface-container-lowest px-8 py-3.5 hover:bg-surface-container-low">Browse Catalog</button>
+        <Link href="/dashboard" className="btn-primary px-8 py-3.5 text-center">Start Learning</Link>
+        <Link href="/catalog" className="btn-secondary bg-surface-container-lowest px-8 py-3.5 text-center hover:bg-surface-container-low">Browse Catalog</Link>
       </div>
       <div className="pt-8 flex items-center justify-center gap-3 text-on-surface-variant z-10">
         <div className="flex -space-x-2">
